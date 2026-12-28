@@ -649,6 +649,9 @@ def solve(board):
                     continue
                 tile = (code >> shift) & 15
                 d0, d1, d2, d3, d4, d5, d6, d7, d8, wdv, wt, mask, mdd = MV[mbase + tile]
+                ncode = code ^ mask
+                if _bg(ncode, 999) <= ng:
+                    continue
                 nk0 = k0 + d0
                 nk1 = k1 + d1
                 nk2 = k2 + d2
@@ -679,9 +682,6 @@ def solve(board):
                 x = nwr + nwc
                 if x > nh:
                     nh = x
-                ncode = code ^ mask
-                if _bg(ncode, 999) <= ng:
-                    continue
                 _best[ncode] = ng
                 nf = ng + nh
                 if nf < _minf:

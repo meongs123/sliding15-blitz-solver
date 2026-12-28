@@ -18,7 +18,9 @@ single file `main.py` (~976 KB, tables embedded).
   left (removes trivial 2-cycles).
 - **best-dict generation filter:** a state (64-bit packed code, 4 bits/cell)
   is enqueued only if its g beats every g recorded for it; stale (higher-g)
-  pop copies are discarded. This permits reopens, which the admissible-but-
+  pop copies are discarded. The filter is evaluated as soon as the successor
+  code is known — before its 9 key/table/WD updates — so rejected successors
+  do not pay that work. This permits reopens, which the admissible-but-
   *inconsistent* heuristic requires, without losing optimality: buckets are
   drained in non-decreasing f order and the goal test (`Manhattan = 0`)
   happens on pop, so the first goal expanded is optimal.
